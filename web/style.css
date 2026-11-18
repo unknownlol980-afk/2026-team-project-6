@@ -1,0 +1,118 @@
+/* Gyeonggi Millennium typography */
+:root {
+  --font-gyeonggi: 'Gyeonggi Millennium', '경기천년체', 'Gyeonggi Title',
+    '경기천년제목', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+
+/* Apply the same typeface to every text utility, including Tailwind mono. */
+html,
+body,
+button,
+input,
+textarea,
+select,
+optgroup {
+  font-family: var(--font-gyeonggi);
+}
+
+.font-pixel,
+.font-display,
+.font-sans,
+.font-mono {
+  font-family: var(--font-gyeonggi) !important;
+}
+
+/* Base layout and theme */
+body {
+  background-color: #d97732;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(180, 83, 9, 0.3) 0%, transparent 45%),
+    linear-gradient(180deg, #c96d29 0%, #d97732 30%, #b85d1c 100%);
+  color: #dfdbe8;
+  font-family: var(--font-gyeonggi);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #15131c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b3749;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #544f67;
+}
+
+/* Interactive vinyl turntable animation and sizing */
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-disc {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #09090c 0%, #151518 32%, #050507 40%, #1a1a1e 65%, #08080a 100%);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.65), inset 0 0 0 2px rgba(255,255,255,0.08);
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-disc.ejected {
+  transform: translateX(76px);
+}
+
+.vinyl-disc:not(.ejected) {
+  transform: translateX(0px);
+}
+
+.vinyl-disc.playing .grooves {
+  animation: spinVinyl 3.6s linear infinite;
+}
+
+.disc-groove-rings {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.disc-groove-rings::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.disc-groove-rings::after {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.07);
+}
