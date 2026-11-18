@@ -22,6 +22,96 @@ optgroup {
   font-family: var(--font-gyeonggi) !important;
 }
 
+@keyframes eyelidTopClose {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes eyelidBottomClose {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes eyelidTopOpen {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes eyelidBottomOpen {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+body.page-transition-out::before,
+body.page-transition-out::after,
+body.page-transition-in::before,
+body.page-transition-in::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: calc(50% + 8px);
+  background: #0c0a12;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+body.page-transition-out::before,
+body.page-transition-in::before {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 10, 18, 0.96) 0%,
+    rgba(12, 10, 18, 0.82) 62%,
+    rgba(12, 10, 18, 0.48) 88%,
+    rgba(12, 10, 18, 0.18) 100%
+  );
+}
+
+body.page-transition-out::after,
+body.page-transition-in::after {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 10, 18, 0.96) 0%,
+    rgba(12, 10, 18, 0.82) 62%,
+    rgba(12, 10, 18, 0.48) 88%,
+    rgba(12, 10, 18, 0.18) 100%
+  );
+}
+
+body.page-transition-out::before {
+  animation: eyelidTopClose 1.05s ease-in forwards;
+}
+
+body.page-transition-out::after {
+  animation: eyelidBottomClose 1.05s ease-in forwards;
+}
+
+body.page-transition-in::before {
+  animation: eyelidTopOpen 1.35s ease-out forwards;
+}
+
+body.page-transition-in::after {
+  animation: eyelidBottomOpen 1.35s ease-out forwards;
+}
+
 /* Base layout and theme */
 body {
   background-color: #d97732;

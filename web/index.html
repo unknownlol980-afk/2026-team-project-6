@@ -35,7 +35,7 @@
     }
   </script>
 </head>
-<body class="selection:bg-itch-red selection:text-white relative min-h-screen">
+<body class="selection:bg-itch-red selection:text-white relative min-h-screen page-transition-in">
 <!-- Outer Centered Viewport Wrapper (Centers the Main Game Page in viewport center, docks Vinyl player in left gutter) -->
 <div class="w-full min-h-screen px-4 sm:px-8 relative flex justify-center items-start py-0">
 <!-- Anchor Container: perfectly centered horizontally in the entire window -->
@@ -80,7 +80,10 @@
       <h4 class="text-[11px] font-bold text-white truncate" id="track-name">Descent into the B...</h4>
       <p class="text-[10px] text-gray-400 truncate" id="track-artist">TheMarioFire &amp; dash...</p>
     </div>
-    <span class="text-[9px] font-mono text-gray-400 flex-shrink-0" id="track-time">01:10 / 03:15</span>
+    <div class="flex flex-col items-end gap-0.5 flex-shrink-0">
+      <span class="text-[9px] font-mono text-gray-400" id="track-time">01:10 / 03:15</span>
+      <span class="text-[8px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold" id="player-status-badge">NOW PLAYING</span>
+    </div>
   </div>
   <!-- Progress Bar -->
   <div class="w-full bg-[#2a2638] h-1 rounded-full overflow-hidden mt-2 cursor-pointer group" id="progress-bar-container">
@@ -296,7 +299,7 @@
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-[#2e2a3c] flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[11px] text-gray-400">새로운 소식과 질문을 자유롭게 남겨주세요.</span>
-                    <a class="text-amber-400 hover:underline font-mono text-[11px]" href="#board-more">게시글 전체보기 →</a>
+                    <a class="text-amber-400 hover:underline font-mono text-[11px]" href="board.html">게시글 전체보기 →</a>
 </div>
 </div>
 </section>
@@ -475,8 +478,18 @@
     }
   ];
 
-  let currentTrackIdx = 0;
-  let isPlaying = true;
+  const savedPlayerState = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('rabbit-hole-player-state') || 'null');
+    } catch (error) {
+      console.warn('Unable to restore the music player state.', error);
+      return null;
+    }
+  })();
+  let currentTrackIdx = savedPlayerState && Number.isInteger(savedPlayerState.trackIndex)
+    ? savedPlayerState.trackIndex % playlist.length
+    : 0;
+  let isPlaying = !savedPlayerState || savedPlayerState.isPlaying !== false;
   let isTransitioning = false;
 
   // DOM Elements
@@ -494,6 +507,24 @@
   const btnPrev = document.getElementById('btn-prev-track');
   const playerStatusBadge = document.getElementById('player-status-badge');
 
+  function savePlayerState() {
+    localStorage.setItem('rabbit-hole-player-state', JSON.stringify({
+      trackIndex: currentTrackIdx,
+      isPlaying
+    }));
+  }
+
+  function updatePlayerStatus() {
+    vinylDisc.classList.toggle('playing', isPlaying);
+    playPauseIcon.className = isPlaying
+      ? "ph-fill ph-pause text-base"
+      : "ph-fill ph-play text-base";
+    playerStatusBadge.textContent = isPlaying ? "NOW PLAYING" : "PAUSED";
+    playerStatusBadge.className = isPlaying
+      ? "text-[8px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold"
+      : "text-[8px] font-mono bg-yellow-500/20 text-yellow-300 px-1.5 py-0.5 rounded font-bold";
+  }
+
   function applyTrackData(track, index) {
     trackName.textContent = track.title;
     trackArtist.textContent = track.artist;
@@ -502,6 +533,7 @@
     trackTime.textContent = `01:10 / ${track.duration}`;
     vinylCenterLabel.style.backgroundColor = track.labelColor;
     albumSleeve.style.background = track.sleeveBg;
+    savePlayerState();
   }
 
   function changeSong(nextIndex) {
@@ -511,7 +543,7 @@
     // Step 1: Slide disc completely inside the sleeve
     vinylDisc.classList.remove('ejected');
     playerStatusBadge.textContent = "CHANGING DISC...";
-    playerStatusBadge.className = "text-[10px] font-mono bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-bold";
+    playerStatusBadge.className = "text-[8px] font-mono bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded font-bold";
 
     setTimeout(() => {
       // Step 2: Swap the album info & center label colors while concealed inside
@@ -523,12 +555,9 @@
         // Step 3: Slide disc back out and resume spinning
         vinylDisc.classList.add('ejected');
         if (isPlaying) {
-          vinylDisc.classList.add('playing');
-          playerStatusBadge.textContent = "NOW PLAYING";
-          playerStatusBadge.className = "text-[10px] font-mono bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold";
+          updatePlayerStatus();
         } else {
-          playerStatusBadge.textContent = "PAUSED";
-          playerStatusBadge.className = "text-[10px] font-mono bg-yellow-500/20 text-yellow-300 px-2 py-0.5 rounded font-bold";
+          updatePlayerStatus();
         }
         isTransitioning = false;
       }, 340);
@@ -539,17 +568,8 @@
   // Toggle Play / Pause
   btnPlayPause.addEventListener('click', () => {
     isPlaying = !isPlaying;
-    if (isPlaying) {
-      vinylDisc.classList.add('playing');
-      playPauseIcon.className = "ph-fill ph-pause text-base";
-      playerStatusBadge.textContent = "NOW PLAYING";
-      playerStatusBadge.className = "text-[10px] font-mono bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold";
-    } else {
-      vinylDisc.classList.remove('playing');
-      playPauseIcon.className = "ph-fill ph-play text-base";
-      playerStatusBadge.textContent = "PAUSED";
-      playerStatusBadge.className = "text-[10px] font-mono bg-yellow-500/20 text-yellow-300 px-2 py-0.5 rounded font-bold";
-    }
+    updatePlayerStatus();
+    savePlayerState();
   });
 
   // Next Track Button
@@ -564,8 +584,24 @@
     changeSong(prevIdx);
   });
 
-  // Initialize with Track 0
-  applyTrackData(playlist[0], 0);
+  applyTrackData(playlist[currentTrackIdx], currentTrackIdx);
+  updatePlayerStatus();
+</script>
+<script>
+  document.querySelectorAll('a[href="board.html"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      document.body.classList.remove('page-transition-in');
+      document.body.classList.add('page-transition-out');
+      setTimeout(() => {
+        window.location.href = link.href;
+      }, 1100);
+    });
+  });
+  setTimeout(() => {
+    document.body.classList.remove('page-transition-in');
+  }, 1350);
 </script>
 <!-- END: VinylPlayerScript -->
 
