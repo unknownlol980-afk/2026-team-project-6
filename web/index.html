@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Rabbit Hole Plus by TheMarioFire - itch.io</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Gyeonggi Millennium font family is used throughout the page. -->
+<link href="style.css" rel="stylesheet">
+<!-- Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/thin/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/thin/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            itch: {
+              red: '#ffffff',
+              darkRed: '#d4d4d4',
+              dark: '#000000',
+              card: '#111111',
+              border: '#3a3a3a',
+              muted: '#a3a3a3',
+              cream: '#ffffff'
+            }
+          },
+          fontFamily: {
+            pixel: ['"Gyeonggi Millennium"', '"경기천년체"', '"Malgun Gothic"', 'sans-serif'],
+            display: ['"Gyeonggi Millennium"', '"경기천년체"', '"Malgun Gothic"', 'sans-serif'],
+            sans: ['"Gyeonggi Millennium"', '"경기천년체"', '"Malgun Gothic"', 'sans-serif'],
+            mono: ['"Gyeonggi Millennium"', '"경기천년체"', '"Malgun Gothic"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="selection:bg-itch-red selection:text-white relative min-h-screen">
+<script>
+  if (sessionStorage.getItem('rabbit-hole-enter-page') === 'index') {
+    document.body.classList.add('page-transition-in');
+  }
+</script>
+<!-- Outer Centered Viewport Wrapper (Centers the Main Game Page in viewport center, docks Vinyl player in left gutter) -->
+<div class="w-full min-h-screen px-4 sm:px-8 relative flex justify-center items-start py-0">
+<!-- Anchor Container: perfectly centered horizontally in the entire window -->
+<div class="relative w-full flex flex-col items-center max-w-[57.6rem]">
+<!-- ======================================================== -->
+<!-- DOCKED VINYL PLAYER (Sitting in the left blank/gutter space outside centered homepage) -->
+<!-- Wireframe request: "음반은 좌우 빈곳에 넣어주고 중간에 큰 메인 홈페이지를 중간으로 옮겨줘 그리고 남는 공간에 음반을 넣어줘" -->
+<!-- ======================================================== -->
+<aside class="w-full mb-6 lg:mb-0 lg:w-[224px] lg:fixed lg:right-[calc(50%+493px)] lg:top-9 z-30" data-purpose="floating-left-vinyl-dock">
+<div class="bg-black/95 border-2 border-[#3a3a3a] rounded-xl p-3.5 shadow-2xl backdrop-blur-md">
+<!-- Wireframe Vinyl Visual Stage: Square sleeve on left and spinning record emerging on right -->
+<div class="relative w-full h-[124px] bg-[#121019] rounded-lg border border-[#2e2a3c] flex items-center overflow-hidden my-1 shadow-inner px-2.5">
+  <!-- Disc container behind sleeve right edge -->
+  <div class="vinyl-disc-container ejected playing" id="vinyl-disc">
+    <div class="vinyl-disc flex items-center justify-center rounded-full shadow-2xl">
+      <div class="grooves disc-groove-rings"></div>
+      <div class="relative z-20 rounded-full bg-amber-400 border border-[#121215] flex items-center justify-center shadow-inner transition-colors duration-500 w-7 h-7" id="vinyl-center-label" style="background-color: rgb(245, 158, 11);">
+        <div class="w-2 h-2 rounded-full bg-[#14121c] border border-amber-300/40"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Album Sleeve -->
+  <div class="album-sleeve relative z-20 w-[108px] h-[108px] rounded-md shadow-2xl border border-white/25 p-2 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#dedede] to-[#555555] flex-shrink-0" id="album-sleeve" style="background: linear-gradient(135deg, rgb(222, 222, 222), rgb(85, 85, 85));">
+    <div class="flex items-center justify-between text-white/90">
+      <span class="text-[8px] font-pixel bg-black/40 px-1 py-0.5 rounded border border-white/20">OST</span>
+      <i class="ph-bold ph-waveform text-[10px] animate-pulse"></i>
+    </div>
+    <div class="text-left bg-black/35 p-1 rounded backdrop-blur-[2px]">
+      <div class="text-[7px] font-mono text-white/80" id="sleeve-track-number">TRACK #01</div>
+      <div class="text-[8px] font-bold text-white line-clamp-2 leading-tight" id="sleeve-track-title">Descent into the Bunker</div>
+    </div>
+    <div class="text-[7px] font-mono text-white/70 border-t border-white/20 pt-0.5 flex justify-between">
+      <span>160 BPM</span>
+      <span>44.1k</span>
+    </div>
+  </div>
+</div>
+<!-- Track Info & Metadata -->
+<div class="mt-2.5 px-0.5">
+  <div class="flex items-start justify-between gap-1">
+    <div class="min-w-0">
+      <h4 class="text-[11px] font-bold text-white truncate" id="track-name">Descent into the B...</h4>
+      <p class="text-[10px] text-gray-400 truncate" id="track-artist">TheMarioFire &amp; dash...</p>
+    </div>
+    <div class="flex flex-col items-end gap-0.5 flex-shrink-0">
+      <span class="text-[9px] font-mono text-gray-400" id="track-time">01:10 / 03:15</span>
+      <span class="text-[8px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold" id="player-status-badge">NOW PLAYING</span>
+    </div>
+  </div>
+  <!-- Progress Bar -->
+  <div class="w-full bg-[#2a2638] h-2 rounded-full overflow-hidden mt-2 cursor-pointer group" id="progress-bar-container" role="slider" aria-label="곡 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" tabindex="0">
+    <div class="bg-itch-red h-full rounded-full transition-all duration-300 group-hover:bg-red-400" id="track-progress" style="width: 52%;"></div>
+  </div>
+</div>
+<!-- Player Controls: Previous, Play/Pause, Next -->
+<div class="flex items-center justify-center space-x-3 mt-2 pt-2 border-t border-[#2e2a3c]">
+  <button class="w-7 h-7 rounded-full bg-[#282536] hover:bg-[#38334b] text-gray-200 flex items-center justify-center transition active:scale-90" id="btn-prev-track" title="Previous Song">
+    <i class="ph-bold ph-skip-back text-xs"></i>
+  </button>
+  <button class="w-7 h-7 rounded-full bg-itch-red hover:bg-itch-darkRed text-white flex items-center justify-center shadow-lg transition transform active:scale-95" id="btn-play-pause" title="Play / Pause">
+    <i class="ph-fill ph-pause text-xs" id="play-pause-icon"></i>
+  </button>
+  <button class="w-7 h-7 rounded-full bg-[#282536] hover:bg-[#38334b] text-gray-200 flex items-center justify-center transition active:scale-90" id="btn-next-track" title="Next Song">
+    <i class="ph-bold ph-skip-forward text-xs"></i>
+  </button>
+</div>
+<p class="text-center text-[8px] text-gray-400 font-mono mt-2 pt-1 border-t border-[#252233]">
+  Disc slides into sleeve on change
+</p>
+</div>
+</aside>
+<!-- ======================================================== -->
+<!-- CENTRAL CONTAINER (Exact Middle Game Page: 가로 20CM / 가운데 정렬) -->
+<!-- ======================================================== -->
+<main class="w-full bg-[#0a0a0a] border-2 border-[#3a3a3a] shadow-2xl overflow-hidden flex flex-col flex-1">
+<!-- TOP BREADCRUMB STRIP -->
+
+<!-- 1. MAIN LOGO HEADER (메인 로고: 이미지 형식 보단 글씨 - 딱딱 떨어지고 각진 글씨체) -->
+<section class="relative bg-gradient-to-b from-[#1a1a1a] via-[#0d0d0d] to-black border-b border-[#3a3a3a] px-6 py-9 text-center select-none" data-purpose="banner-header">
+<div class="max-w-3xl mx-auto">
+<!-- Blocky, crisp geometric pixel font banner representing the wireframe gray banner box -->
+<div class="inline-block border-4 border-[#121018] bg-[#e8dcce] px-6 py-4 sm:px-8 sm:py-5 rounded-none shadow-[7px_7px_0px_0px_#121018] transform hover:scale-[1.01] transition-transform">
+<h1 class="font-pixel text-2xl sm:text-4xl md:text-5xl tracking-widest text-[#1e1a27] uppercase drop-shadow-[2px_2px_0px_#ffffff]">
+              RABBIT·HOLE <span class="text-itch-red font-black text-3xl sm:text-5xl">+</span>
+</h1>
+</div>
+<p class="mt-4 text-xs sm:text-sm md:text-base text-[#cfc7dc] font-medium tracking-wide max-w-2xl mx-auto font-display">
+            A comprehensive fan expansion mod for the indie 2D platform shooter <a class="text-itch-red underline decoration-dashed hover:text-white font-semibold" href="#">Rabbit Hole</a>.
+          </p>
+</div>
+</section>
+<!-- 2. TOGGLE MENU BAR (토글메뉴 in wireframe) -->
+
+<!-- ======================================================== -->
+<!-- TWO COLUMN MAIN CONTENT -->
+<!-- LEFT: 소개 및 각종 내용 + 게시판 -->
+<!-- RIGHT: 유튜브 영상 + 참고 이미지 (Green boxes) -->
+<!-- ======================================================== -->
+<div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#3a3a3a] flex-1">
+<!-- ==================================================== -->
+<!-- LEFT COLUMN: "소개 및 각종 내용" & BOTTOM "게시판" (7 of 12 cols) -->
+<!-- ==================================================== -->
+<div class="lg:col-span-7 p-5 sm:p-7 space-y-7 bg-[#111111]">
+<!-- Description & About Section -->
+<section class="space-y-4" data-purpose="mod-introduction">
+<div class="border-b border-[#383246] pb-2.5">
+<span class="text-xs font-mono uppercase tracking-widest text-itch-red font-bold flex items-center gap-1.5">
+<i class="ph-bold ph-book-open"></i> Expansion Overview
+              </span>
+<h2 class="text-xl sm:text-2xl font-display font-bold text-white mt-1">
+                What is Rabbit Hole Plus?
+              </h2>
+</div>
+<p class="text-sm sm:text-base leading-relaxed text-[#c6bed2]">
+<strong class="text-white font-bold">Rabbit Hole Plus</strong> is an expansive, lovingly crafted fan expansion mod for the indie 2D platform shooter 
+              <em class="text-itch-cream font-medium">Rabbit Hole</em>. Built from the ground up for delve-runners who have already beaten the base game and crave higher stakes, intricate gunplay synergies, and bizarre subterranean secrets.
+            </p>
+<p class="text-sm text-[#ada4bd] leading-relaxed">
+              Drop back into the bunker with rebuilt boss attack patterns, brand new floor stages, an expanded cast of characters with signature active passives, and an explosive arsenal.
+            </p>
+</section>
+<!-- ==================================================== -->
+                    <!-- BOTTOM COMMUNITY SECTION: "게시판" -->
+<!-- ==================================================== -->
+                    <section class="pt-2" data-purpose="community-board" id="board-section">
+<div class="bg-[#181522] border-2 border-white/70 rounded-xl p-5 shadow-2xl relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#302b3d] pb-3 mb-4">
+<div>
+<div class="flex items-center gap-2">
+                    <span class="bg-amber-500 text-black text-[10px] font-mono font-black px-2 py-0.5 rounded">COMMUNITY</span>
+<h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                                          Rabbit Hole Plus 게시판
+                    </h3>
+</div>
+                    <p class="text-xs text-gray-400 mt-1">게임 소식과 공략, 유저들의 이야기를 확인해보세요.</p>
+</div>
+</div>
+                    <!-- Board header -->
+                    <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2 px-3 pb-2 text-[10px] text-gray-500 font-mono uppercase tracking-wider">
+                    <span>제목</span>
+                    <span class="w-16 text-center">작성자</span>
+                    <span class="w-20 text-right">날짜</span>
+                    </div>
+                    <!-- Board posts -->
+                    <div class="space-y-1.5" id="board-posts">
+                    <a class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2 items-center bg-[#231f2f] border border-white/50 rounded-lg px-3 py-2.5 hover:border-white transition" href="#notice-1">
+                    <span class="min-w-0 flex items-center gap-2 text-xs sm:text-sm font-semibold text-white truncate">
+                    <i class="ph-fill ph-megaphone text-amber-400 flex-shrink-0"></i>
+                    <span class="truncate">[공지] Rabbit Hole Plus 커뮤니티 이용 안내</span>
+                    </span>
+                    <span class="w-16 text-center text-[10px] text-amber-300 truncate">운영팀</span>
+                    <span class="w-20 text-right text-[10px] text-gray-500 font-mono">2026.11.16</span>
+                    </a>
+                    <a class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2 items-center bg-[#231f2f] border border-[#3b354b] rounded-lg px-3 py-2.5 hover:border-amber-400 transition" href="#update-1">
+                    <span class="min-w-0 flex items-center gap-2 text-xs sm:text-sm text-gray-200 truncate">
+                    <i class="ph-bold ph-bell-ringing text-emerald-400 flex-shrink-0"></i>
+                    <span class="truncate">v1.4.2 업데이트 및 신규 콘텐츠 안내</span>
+                    </span>
+                    <span class="w-16 text-center text-[10px] text-gray-400 truncate">TheMarioFire</span>
+                    <span class="w-20 text-right text-[10px] text-gray-500 font-mono">2026.11.15</span>
+                    </a>
+                    <a class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2 items-center bg-[#231f2f] border border-[#3b354b] rounded-lg px-3 py-2.5 hover:border-amber-400 transition" href="#guide-1">
+                    <span class="min-w-0 flex items-center gap-2 text-xs sm:text-sm text-gray-200 truncate">
+                    <i class="ph-bold ph-chat-circle-dots text-sky-400 flex-shrink-0"></i>
+                    <span class="truncate">초보자를 위한 스테이션 공략과 숨겨진 방 찾기</span>
+                    </span>
+                    <span class="w-16 text-center text-[10px] text-gray-400 truncate">Dino08</span>
+                    <span class="w-20 text-right text-[10px] text-gray-500 font-mono">2026.11.14</span>
+                    </a>
+                    <a class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2 items-center bg-[#231f2f] border border-[#3b354b] rounded-lg px-3 py-2.5 hover:border-amber-400 transition" href="#question-1">
+                    <span class="min-w-0 flex items-center gap-2 text-xs sm:text-sm text-gray-200 truncate">
+                    <i class="ph-bold ph-question text-purple-400 flex-shrink-0"></i>
+                    <span class="truncate">게임 실행 중 발생하는 오류를 제보합니다</span>
+                    </span>
+                    <span class="w-16 text-center text-[10px] text-gray-400 truncate">dasheepboi</span>
+                    <span class="w-20 text-right text-[10px] text-gray-500 font-mono">2026.11.12</span>
+                    </a>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-[#2e2a3c] flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] text-gray-400">새로운 소식과 질문을 자유롭게 남겨주세요.</span>
+                    <a class="text-amber-400 hover:underline font-mono text-[11px]" href="board.html">게시글 전체보기 →</a>
+</div>
+</div>
+</section>
+</div>
+<!-- ==================================================== -->
+<!-- RIGHT COLUMN: "유튜브 영상" (Red Box) & "참고 이미지" (Green Boxes) (5 of 12 cols) -->
+<!-- ==================================================== -->
+<div class="lg:col-span-5 p-5 sm:p-6 space-y-6 bg-[#080808]">
+<!-- TOP CARD (RED BOX): "유튜브 영상" -->
+<section class="space-y-2.5" data-purpose="trailer-video-embed" id="youtube-trailer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="bg-red-600 text-white text-[10px] font-mono font-bold px-1.5 py-0.5 rounded">유튜브 영상</span>
+<h3 class="text-xs font-mono font-bold uppercase tracking-wider text-white">Trailer Showcase</h3>
+</div>
+<span class="text-[10px] text-gray-400 font-mono">1080p 60FPS</span>
+</div>
+<!-- Video Embed matching Red box aspect in wireframe -->
+<div class="relative w-full aspect-video rounded-lg overflow-hidden bg-black border-2 border-white/80 shadow-xl group"><div class="w-full h-full bg-[#0f0f0f] flex flex-col justify-between p-3 select-none"><div class="flex items-center gap-1.5 bg-black/70 w-fit px-2 py-0.5 rounded text-[10px] text-gray-300 font-sans"><span class="w-3 h-2.5 bg-white rounded-sm flex items-center justify-center text-[7px] text-black font-bold">▶</span><span>Gameplay Teaser</span></div><div class="flex flex-col items-start px-2 py-1"><div class="flex items-center gap-1 text-white font-bold text-xs tracking-tight mb-1"><span class="text-white text-sm">▶</span> YouTube</div><p class="text-[11px] text-gray-300 font-sans">This video is unavailable</p></div><div><a href="https://www.youtube.com" target="_blank" class="inline-block bg-white text-black font-semibold text-[10px] px-2.5 py-1 rounded hover:bg-gray-200 transition font-sans">Watch on YouTube</a></div></div></div>
+</section>
+<!-- BELOW CARDS (GREEN BOXES): "참고 이미지" -->
+<section class="space-y-3" data-purpose="screenshot-gallery" id="gallery-section">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="bg-emerald-600 text-white text-[10px] font-mono font-bold px-1.5 py-0.5 rounded">참고 이미지</span>
+<h3 class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300">Gameplay Captures</h3>
+</div>
+<span class="text-[10px] text-gray-400 font-mono">Floor Previews</span>
+</div>
+<!-- Green Box 1: Store Encounter Capture -->
+<div class="bg-[#1b1824] border-2 border-white/70 rounded-lg overflow-hidden shadow-lg group hover:border-white transition">
+<div class="aspect-video bg-[#2c2738] flex flex-col items-center justify-center p-3 text-center relative overflow-hidden">
+<div class="font-pixel text-[10px] text-itch-cream bg-black/75 px-3 py-1 border border-itch-cream/30 mb-2 shadow">
+                  SHOPKEEP MUST PAY.
+                </div>
+<div class="flex items-center justify-center space-x-3 text-gray-400 text-[11px] font-mono">
+<span>[ AMMO: BOOMERANG ]</span>
+<span>[ COINS: 00 ]</span>
+</div>
+<span class="absolute bottom-1 right-2 text-[9px] font-mono text-gray-500">• THE STATION •</span>
+</div>
+<div class="px-3 py-1.5 text-[11px] font-mono text-gray-300 bg-[#16141e] flex justify-between border-t border-[#312c3f]">
+<span>Secret Store Encounter</span>
+<span class="text-emerald-400 font-bold">Floor 2-B</span>
+</div>
+</div>
+<!-- Green Box 2: Boss Magnolia Battle -->
+<div class="bg-[#1b1824] border-2 border-white/70 rounded-lg overflow-hidden shadow-lg group hover:border-white transition">
+<div class="aspect-video bg-[#242031] flex flex-col items-center justify-center p-3 text-center relative overflow-hidden">
+<div class="font-pixel text-[10px] text-rose-300 bg-red-950/75 px-3 py-1 border border-rose-400/30 mb-2 shadow">
+                  MAGNOLIA (STAGE 2)
+                </div>
+<div class="flex items-center justify-center space-x-3 text-gray-400 text-[11px] font-mono">
+<span>[ AMMO: CRYSTAL BALL ]</span>
+<span>[ COINS: 13 ]</span>
+</div>
+<span class="absolute bottom-1 right-2 text-[9px] font-mono text-gray-500">• THE DEPTHS •</span>
+</div>
+<div class="px-3 py-1.5 text-[11px] font-mono text-gray-300 bg-[#16141e] flex justify-between border-t border-[#312c3f]">
+<span>Boss Encounter: Magnolia</span>
+<span class="text-rose-400 font-bold">Floor 4 Boss</span>
+</div>
+</div>
+<!-- Green Box 3: Biome 'The Sunken Archives' -->
+<div class="bg-[#1b1824] border-2 border-white/70 rounded-lg overflow-hidden shadow-lg group hover:border-white transition">
+<div class="aspect-video bg-[#1e232e] flex flex-col items-center justify-center p-3 text-center relative overflow-hidden">
+<div class="font-pixel text-[10px] text-sky-300 bg-sky-950/75 px-3 py-1 border border-sky-400/30 mb-2 shadow">
+                  SUNKEN ARCHIVES (FLOOR 3)
+                </div>
+<div class="flex items-center justify-center space-x-3 text-gray-400 text-[11px] font-mono">
+<span>[ WATER HAZARD: 78% ]</span>
+<span>[ HP: 04/05 ]</span>
+</div>
+<span class="absolute bottom-1 right-2 text-[9px] font-mono text-gray-500">• NEW BIOME •</span>
+</div>
+<div class="px-3 py-1.5 text-[11px] font-mono text-gray-300 bg-[#16141e] flex justify-between border-t border-[#312c3f]">
+<span>Subterranean Floor Expansion</span>
+<span class="text-sky-400 font-bold">Floor 3-A</span>
+</div>
+</div>
+</section>
+<!-- Project Details Card in Sidebar -->
+<div class="bg-[#1a1723] border border-[#3b354b] rounded-lg p-4 text-xs space-y-2.5">
+<h4 class="font-mono text-gray-400 uppercase tracking-widest text-[11px] font-bold border-b border-[#2d293b] pb-1.5">
+              Game Information
+            </h4>
+<dl class="space-y-1.5 text-[11px]">
+<div class="flex justify-between py-0.5 border-b border-[#262232]">
+<dt class="text-gray-400">Status</dt>
+<dd class="text-emerald-400 font-semibold">Released (v1.4.2)</dd>
+</div>
+<div class="flex justify-between py-0.5 border-b border-[#262232]">
+<dt class="text-gray-400">Platforms</dt>
+<dd class="text-gray-200">Windows, macOS, Linux</dd>
+</div>
+<div class="flex justify-between py-0.5 border-b border-[#262232]">
+<dt class="text-gray-400">Genre</dt>
+<dd class="text-gray-200">2D Action Shooter, Roguelike</dd>
+</div>
+<div class="flex justify-between py-0.5 border-b border-[#262232]">
+<dt class="text-gray-400">Author</dt>
+<dd class="text-gray-200 font-mono">TheMarioFire</dd>
+</div>
+<div class="flex justify-between py-0.5">
+<dt class="text-gray-400">Release Date</dt>
+<dd class="text-gray-200 font-mono">Nov 16, 2026</dd>
+</div>
+</dl>
+<!-- Community Links Card -->
+<div class="bg-[#1a1723] border border-[#3b354b] rounded-lg p-3.5 space-y-2 text-xs">
+<h4 class="font-mono text-gray-400 uppercase tracking-widest text-[10px] font-bold">
+                Community &amp; Links
+              </h4>
+<div class="flex flex-col space-y-1.5 text-[11px]">
+<a class="flex items-center justify-between p-2 rounded bg-[#242031] hover:bg-[#342f44] text-gray-300 transition" href="#">
+<span class="flex items-center gap-2"><i class="ph-bold ph-discord-logo text-[#5865F2]"></i> Discord Server</span>
+<i class="ph-bold ph-arrow-up-right text-gray-500"></i>
+</a>
+<a class="flex items-center justify-between p-2 rounded bg-[#242031] hover:bg-[#342f44] text-gray-300 transition" href="#">
+<span class="flex items-center gap-2"><i class="ph-bold ph-github-logo"></i> GitHub Issues / Source</span>
+<i class="ph-bold ph-arrow-up-right text-gray-500"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- END: Right Column -->
+</div>
+<!-- END: Two Column Content -->
+<!-- Inner Footer -->
+
+</main>
+<!-- END: CENTRAL CONTAINER -->
+</div>
+</div>
+<!-- BEGIN: VinylPlayerScript -->
+<!-- Executes the vinyl mechanics detailed in wireframe:
+     - Record spins when playing
+     - Disc smoothly slides inside sleeve on song change
+     - Changes center circle color and sleeve art to match next track
+     - Slides back out and continues spinning
+-->
+<script data-purpose="vinyl-turntable-logic">
+  const playlist = [
+    {
+      title: "Made Of Steel",
+      artist: "Battlejuice x Lebrock",
+      labelColor: "#e5e5e5",
+      sleeveBg: "linear-gradient(135deg, #dedede, #555555)",
+      duration: "03:15",
+      bpm: "160 BPM",
+      src: "mp3/Battlejuice x Lebrock - Made Of Steel.mp3"
+    },
+    {
+      title: "Kletka",
+      artist: "Molchat Doma",
+      labelColor: "#cfcfcf",
+      sleeveBg: "linear-gradient(135deg, #b8b8b8, #303030)",
+      duration: "02:44",
+      bpm: "174 BPM",
+      src: "mp3/Molchat Doma - Kletka (Official Lyrics Video) Молчат Дома - Клетка.mp3"
+    },
+    {
+      title: "Alkaline Tears",
+      artist: "Blue Archive OST",
+      labelColor: "#bdbdbd",
+      sleeveBg: "linear-gradient(135deg, #a6a6a6, #242424)",
+      duration: "04:02",
+      bpm: "148 BPM",
+      src: "mp3/ブルーアーカイブ Blue Archive OST 105. Alkaline Tears.mp3"
+    },
+    {
+      title: "Forest Maze",
+      artist: "Super Mario RPG",
+      labelColor: "#f5f5f5",
+      sleeveBg: "linear-gradient(135deg, #f0f0f0, #3d3d3d)",
+      duration: "03:38",
+      bpm: "132 BPM",
+      src: "mp3/Super Mario RPG - Forest Maze.mp3"
+    },
+    {
+      title: "TRNDSTTR",
+      artist: "Black Coast",
+      labelColor: "#d8d8d8",
+      sleeveBg: "linear-gradient(135deg, #cccccc, #343434)",
+      duration: "03:22",
+      bpm: "140 BPM",
+      src: "mp3/SEAN OPRY EDIT  Black Coast - TRNDSTTR (Lucian Remix) [ULTRA SLOWED].mp3"
+    }
+  ];
+
+  const savedPlayerState = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('rabbit-hole-player-state') || 'null');
+    } catch (error) {
+      console.warn('Unable to restore the music player state.', error);
+      return null;
+    }
+  })();
+  let currentTrackIdx = savedPlayerState && Number.isInteger(savedPlayerState.trackIndex)
+    ? savedPlayerState.trackIndex % playlist.length
+    : 0;
+  let isPlaying = savedPlayerState ? savedPlayerState.isPlaying === true : false;
+  let isTransitioning = false;
+
+  // DOM Elements
+  const vinylDisc = document.getElementById('vinyl-disc');
+  const vinylCenterLabel = document.getElementById('vinyl-center-label');
+  const albumSleeve = document.getElementById('album-sleeve');
+  const sleeveTrackTitle = document.getElementById('sleeve-track-title');
+  const sleeveTrackNumber = document.getElementById('sleeve-track-number');
+  const trackName = document.getElementById('track-name');
+  const trackArtist = document.getElementById('track-artist');
+  const trackTime = document.getElementById('track-time');
+  const btnPlayPause = document.getElementById('btn-play-pause');
+  const playPauseIcon = document.getElementById('play-pause-icon');
+  const btnNext = document.getElementById('btn-next-track');
+  const btnPrev = document.getElementById('btn-prev-track');
+  const playerStatusBadge = document.getElementById('player-status-badge');
+  const trackProgress = document.getElementById('track-progress');
+  const progressBarContainer = document.getElementById('progress-bar-container');
+  const audio = new Audio();
+  audio.preload = 'metadata';
+
+
+  audio.addEventListener('error', () => {
+    playerStatusBadge.textContent = "AUDIO ERROR";
+    playerStatusBadge.className = "text-[8px] font-mono bg-red-500/20 text-red-300 px-1.5 py-0.5 rounded font-bold";
+  });
+
+  function seekToPointer(event) {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const bounds = progressBarContainer.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+    audio.currentTime = ratio * audio.duration;
+  }
+
+  progressBarContainer.addEventListener('pointerdown', (event) => {
+    progressBarContainer.setPointerCapture(event.pointerId);
+    seekToPointer(event);
+  });
+
+  progressBarContainer.addEventListener('pointermove', (event) => {
+    if (progressBarContainer.hasPointerCapture(event.pointerId)) {
+      seekToPointer(event);
+    }
+  });
+
+  progressBarContainer.addEventListener('keydown', (event) => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + direction * 5));
+    }
+  });
+
+  function savePlayerState() {
+    localStorage.setItem('rabbit-hole-player-state', JSON.stringify({
+      trackIndex: currentTrackIdx,
+      isPlaying
+    }));
+  }
+
+  function updatePlayerStatus() {
+    vinylDisc.classList.toggle('playing', isPlaying);
+    playPauseIcon.className = isPlaying
+      ? "ph-fill ph-pause text-base"
+      : "ph-fill ph-play text-base";
+    playerStatusBadge.textContent = isPlaying ? "NOW PLAYING" : "PAUSED";
+    playerStatusBadge.className = isPlaying
+      ? "text-[8px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold"
+      : "text-[8px] font-mono bg-yellow-500/20 text-yellow-300 px-1.5 py-0.5 rounded font-bold";
+    if (isPlaying) {
+      audio.play().catch(() => {
+        isPlaying = false;
+        vinylDisc.classList.remove('playing');
+        playerStatusBadge.textContent = "PAUSED";
+        playerStatusBadge.className = "text-[8px] font-mono bg-yellow-500/20 text-yellow-300 px-1.5 py-0.5 rounded font-bold";
+        playPauseIcon.className = "ph-fill ph-play text-base";
+        savePlayerState();
+      });
+    } else {
+      audio.pause();
+    }
+  }
+
+  function applyTrackData(track, index) {
+    trackName.textContent = track.title;
+    trackArtist.textContent = track.artist;
+    sleeveTrackTitle.textContent = track.title;
+    sleeveTrackNumber.textContent = `TRACK #0${index + 1}`;
+    trackTime.textContent = `01:10 / ${track.duration}`;
+    vinylCenterLabel.style.backgroundColor = track.labelColor;
+    albumSleeve.style.background = track.sleeveBg;
+    if (audio.dataset.trackIndex !== String(index)) {
+      audio.pause();
+        audio.currentTime = 0;
+      audio.dataset.trackIndex = String(index);
+      audio.src = encodeURI(track.src);
+      audio.load();
+    }
+    savePlayerState();
+  }
+
+  function changeSong(nextIndex) {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    
+    // Step 1: Slide disc completely inside the sleeve
+    vinylDisc.classList.remove('ejected');
+    vinylDisc.classList.remove('playing');
+    albumSleeve.style.filter = 'saturate(0.55) brightness(0.72)';
+    albumSleeve.style.transform = 'scale(0.985)';
+    playerStatusBadge.textContent = "CHANGING DISC...";
+    playerStatusBadge.className = "text-[8px] font-mono bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded font-bold";
+
+    setTimeout(() => {
+      // Step 2: Swap the album info & center label colors while concealed inside
+      currentTrackIdx = nextIndex;
+      const track = playlist[currentTrackIdx];
+      applyTrackData(track, currentTrackIdx);
+
+      setTimeout(() => {
+        // Step 3: Slide disc back out and resume spinning
+        albumSleeve.style.filter = 'saturate(1) brightness(1)';
+        albumSleeve.style.transform = 'scale(1)';
+        vinylDisc.classList.add('ejected');
+        if (isPlaying) {
+          updatePlayerStatus();
+        } else {
+          updatePlayerStatus();
+        }
+        isTransitioning = false;
+      }, 340);
+
+    }, 550);
+  }
+
+  // Toggle Play / Pause
+  btnPlayPause.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    updatePlayerStatus();
+    savePlayerState();
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(audio.duration)) {
+      const minutes = Math.floor(audio.duration / 60);
+      const seconds = Math.floor(audio.duration % 60).toString().padStart(2, '0');
+      trackTime.textContent = `00:00 / ${minutes}:${seconds}`;
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const elapsed = Math.floor(audio.currentTime);
+    const elapsedMinutes = Math.floor(elapsed / 60);
+    const elapsedSeconds = (elapsed % 60).toString().padStart(2, '0');
+    const totalMinutes = Math.floor(audio.duration / 60);
+    const totalSeconds = Math.floor(audio.duration % 60).toString().padStart(2, '0');
+    trackTime.textContent = `${elapsedMinutes}:${elapsedSeconds} / ${totalMinutes}:${totalSeconds}`;
+    trackProgress.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+    progressBarContainer.setAttribute('aria-valuenow', String(Math.round((audio.currentTime / audio.duration) * 100)));
+  });
+
+  audio.addEventListener('ended', () => {
+    changeSong((currentTrackIdx + 1) % playlist.length);
+  });
+
+  // Next Track Button
+  btnNext.addEventListener('click', () => {
+    const nextIdx = (currentTrackIdx + 1) % playlist.length;
+    changeSong(nextIdx);
+  });
+
+  // Previous Track Button
+  btnPrev.addEventListener('click', () => {
+    const prevIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
+    changeSong(prevIdx);
+  });
+
+  applyTrackData(playlist[currentTrackIdx], currentTrackIdx);
+  updatePlayerStatus();
+</script>
+<script>
+  if (sessionStorage.getItem('rabbit-hole-enter-page') === 'index') {
+    sessionStorage.removeItem('rabbit-hole-enter-page');
+  }
+
+  document.querySelectorAll('a[href="board.html"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      document.body.classList.remove('page-transition-in');
+      document.body.classList.add('page-transition-out');
+      sessionStorage.setItem('rabbit-hole-enter-page', 'board');
+      setTimeout(() => {
+        window.location.href = link.href;
+      }, 780);
+    });
+  });
+  setTimeout(() => {
+    document.body.classList.remove('page-transition-in');
+  }, 800);
+
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      document.body.classList.remove('page-transition-out');
+      document.body.classList.remove('page-transition-in');
+      sessionStorage.removeItem('rabbit-hole-enter-page');
+    }
+  });
+</script>
+<!-- END: VinylPlayerScript -->
+
+
+
+
+</body></html>

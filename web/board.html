@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Rabbit Hole Plus - Community Board</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="style.css" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            itch: {
+              red: '#ffffff',
+              darkRed: '#d4d4d4',
+              dark: '#000000',
+              card: '#111111',
+              border: '#3a3a3a',
+              muted: '#a3a3a3',
+              cream: '#ffffff'
+            }
+          },
+          fontFamily: {
+            pixel: ['"Gyeonggi Millennium"', '"경기천년체"', '"Malgun Gothic"', 'sans-serif'],
+            display: ['"Gyeonggi Millennium"', '"경기천년체"', '"Malgun Gothic"', 'sans-serif'],
+            sans: ['"Gyeonggi Millennium"', '"경기천년체"', '"Malgun Gothic"', 'sans-serif'],
+            mono: ['"Gyeonggi Millennium"', '"경기천년체"', '"Malgun Gothic"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="selection:bg-itch-red selection:text-white relative min-h-screen">
+  <script>
+    if (sessionStorage.getItem('rabbit-hole-enter-page') === 'board') {
+      document.body.classList.add('page-transition-in');
+    }
+  </script>
+  <div class="w-full min-h-screen px-4 sm:px-8 relative flex justify-center items-start py-0">
+    <div class="relative w-full flex flex-col items-center max-w-[57.6rem]">
+      <!-- Shared music box -->
+      <aside class="w-full mb-6 lg:mb-0 lg:w-[224px] lg:fixed lg:right-[calc(50%+493px)] lg:top-9 z-30">
+        <div class="bg-black/95 border-2 border-[#3a3a3a] rounded-xl p-3.5 shadow-2xl backdrop-blur-md">
+          <div class="relative w-full h-[124px] bg-[#121019] rounded-lg border border-[#2e2a3c] flex items-center overflow-hidden my-1 shadow-inner px-2.5">
+            <div class="vinyl-disc-container ejected playing" id="vinyl-disc">
+              <div class="vinyl-disc flex items-center justify-center rounded-full shadow-2xl">
+                <div class="grooves disc-groove-rings"></div>
+                <div class="relative z-20 rounded-full bg-amber-400 border border-[#121215] flex items-center justify-center shadow-inner transition-colors duration-500 w-7 h-7" id="vinyl-center-label" style="background-color: rgb(245, 158, 11);">
+                  <div class="w-2 h-2 rounded-full bg-[#14121c] border border-amber-300/40"></div>
+                </div>
+              </div>
+            </div>
+            <div class="album-sleeve relative z-20 w-[108px] h-[108px] rounded-md shadow-2xl border border-white/25 p-2 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#dedede] to-[#555555] flex-shrink-0" id="album-sleeve">
+              <div class="flex items-center justify-between text-white/90">
+                <span class="text-[8px] font-pixel bg-black/40 px-1 py-0.5 rounded border border-white/20">OST</span>
+                <i class="ph-bold ph-waveform text-[10px] animate-pulse"></i>
+              </div>
+              <div class="text-left bg-black/35 p-1 rounded backdrop-blur-[2px]">
+                <div class="text-[7px] font-mono text-white/80" id="sleeve-track-number">TRACK #01</div>
+                <div class="text-[8px] font-bold text-white line-clamp-2 leading-tight" id="sleeve-track-title">Descent into the Bunker</div>
+              </div>
+              <div class="text-[7px] font-mono text-white/70 border-t border-white/20 pt-0.5 flex justify-between">
+                <span>160 BPM</span><span>44.1k</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-2.5 px-0.5">
+            <div class="flex items-start justify-between gap-1">
+              <div class="min-w-0">
+                <h4 class="text-[11px] font-bold text-white truncate" id="track-name">Descent into the B...</h4>
+                <p class="text-[10px] text-gray-400 truncate" id="track-artist">TheMarioFire &amp; dash...</p>
+              </div>
+              <div class="flex flex-col items-end gap-0.5 flex-shrink-0">
+                <span class="text-[9px] font-mono text-gray-400" id="track-time">01:10 / 03:15</span>
+                <span class="text-[8px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold" id="player-status-badge">NOW PLAYING</span>
+              </div>
+            </div>
+            <div class="w-full bg-[#2a2638] h-2 rounded-full overflow-hidden mt-2 cursor-pointer group" id="progress-bar-container" role="slider" aria-label="곡 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" tabindex="0">
+              <div class="bg-itch-red h-full rounded-full transition-all duration-300 group-hover:bg-red-400" id="track-progress" style="width: 52%;"></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-center space-x-3 mt-2 pt-2 border-t border-[#2e2a3c]">
+            <button class="w-7 h-7 rounded-full bg-[#282536] hover:bg-[#38334b] text-gray-200 flex items-center justify-center transition active:scale-90" id="btn-prev-track" title="Previous Song">
+              <i class="ph-bold ph-skip-back text-xs"></i>
+            </button>
+            <button class="w-7 h-7 rounded-full bg-itch-red hover:bg-itch-darkRed text-white flex items-center justify-center shadow-lg transition transform active:scale-95" id="btn-play-pause" title="Play / Pause">
+              <i class="ph-fill ph-pause text-xs" id="play-pause-icon"></i>
+            </button>
+            <button class="w-7 h-7 rounded-full bg-[#282536] hover:bg-[#38334b] text-gray-200 flex items-center justify-center transition active:scale-90" id="btn-next-track" title="Next Song">
+              <i class="ph-bold ph-skip-forward text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="w-full bg-[#0a0a0a] border-2 border-[#3a3a3a] shadow-2xl overflow-hidden min-h-screen">
+        <header class="relative bg-gradient-to-b from-[#1a1a1a] via-[#0d0d0d] to-black border-b border-[#3a3a3a] px-5 sm:px-8 py-8">
+          <a class="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition mb-5" href="index.html">
+            <i class="ph-bold ph-arrow-left"></i> 메인 페이지로 돌아가기
+          </a>
+          <div class="flex items-center gap-3">
+            <i class="ph-fill ph-book-open text-amber-400 text-2xl"></i>
+            <div>
+              <p class="text-[10px] text-amber-400 font-mono uppercase tracking-[0.3em]">Community Board</p>
+              <h1 class="text-2xl sm:text-4xl font-pixel font-bold text-white tracking-wide">Rabbit Hole Plus 게시판</h1>
+            </div>
+          </div>
+          <p class="mt-3 text-sm text-gray-400">게임 소식과 공략, 유저들의 이야기를 나누는 공간입니다.</p>
+        </header>
+
+        <section class="p-5 sm:p-8 bg-[#111111]">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-500 text-black text-[10px] font-mono font-black px-2 py-0.5 rounded">ALL POSTS</span>
+              <span class="text-xs text-gray-500">총 24개의 게시글</span>
+            </div>
+            <label class="relative">
+              <i class="ph-bold ph-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500"></i>
+              <input class="w-44 sm:w-56 bg-[#181522] border border-[#3b354b] rounded-lg pl-8 pr-3 py-2 text-xs text-gray-200 placeholder:text-gray-600 focus:border-amber-500 focus:ring-0" type="search" placeholder="게시글 검색">
+            </label>
+          </div>
+
+          <div class="bg-[#181522] border-2 border-white/70 rounded-xl p-3 sm:p-5 shadow-2xl">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 px-3 pb-3 border-b border-[#302b3d] text-[10px] text-gray-500 font-mono uppercase tracking-wider">
+              <span>제목</span><span class="w-20 text-center">작성자</span><span class="w-24 text-right">날짜</span>
+            </div>
+            <div class="space-y-1.5 pt-2">
+              <a class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 items-center bg-[#231f2f] border border-white/50 rounded-lg px-3 py-3 hover:border-white transition" href="#notice-1">
+                <span class="min-w-0 flex items-center gap-2 text-sm font-semibold text-white truncate"><i class="ph-fill ph-megaphone text-amber-400 flex-shrink-0"></i><span class="truncate">[공지] Rabbit Hole Plus 커뮤니티 이용 안내</span></span>
+                <span class="w-20 text-center text-[10px] text-amber-300 truncate">운영팀</span><span class="w-24 text-right text-[10px] text-gray-500 font-mono">2026.11.16</span>
+              </a>
+              <a class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 items-center bg-[#231f2f] border border-[#3b354b] rounded-lg px-3 py-3 hover:border-amber-400 transition" href="#update-1">
+                <span class="min-w-0 flex items-center gap-2 text-sm text-gray-200 truncate"><i class="ph-bold ph-bell-ringing text-emerald-400 flex-shrink-0"></i><span class="truncate">v1.4.2 업데이트 및 신규 콘텐츠 안내</span></span>
+                <span class="w-20 text-center text-[10px] text-gray-400 truncate">TheMarioFire</span><span class="w-24 text-right text-[10px] text-gray-500 font-mono">2026.11.15</span>
+              </a>
+              <a class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 items-center bg-[#231f2f] border border-[#3b354b] rounded-lg px-3 py-3 hover:border-amber-400 transition" href="#guide-1">
+                <span class="min-w-0 flex items-center gap-2 text-sm text-gray-200 truncate"><i class="ph-bold ph-chat-circle-dots text-sky-400 flex-shrink-0"></i><span class="truncate">초보자를 위한 스테이션 공략과 숨겨진 방 찾기</span></span>
+                <span class="w-20 text-center text-[10px] text-gray-400 truncate">Dino08</span><span class="w-24 text-right text-[10px] text-gray-500 font-mono">2026.11.14</span>
+              </a>
+              <a class="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 items-center bg-[#231f2f] border border-[#3b354b] rounded-lg px-3 py-3 hover:border-amber-400 transition" href="#question-1">
+                <span class="min-w-0 flex items-center gap-2 text-sm text-gray-200 truncate"><i class="ph-bold ph-question text-purple-400 flex-shrink-0"></i><span class="truncate">게임 실행 중 발생하는 오류를 제보합니다</span></span>
+                <span class="w-20 text-center text-[10px] text-gray-400 truncate">dasheepboi</span><span class="w-24 text-right text-[10px] text-gray-500 font-mono">2026.11.12</span>
+              </a>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#2e2a3c] flex items-center justify-between text-[11px]">
+              <span class="text-gray-500">페이지 1 / 3</span>
+              <div class="flex gap-1">
+                <button class="w-7 h-7 rounded bg-amber-500 text-black font-bold">1</button>
+                <button class="w-7 h-7 rounded bg-[#282536] text-gray-400 hover:text-white transition">2</button>
+                <button class="w-7 h-7 rounded bg-[#282536] text-gray-400 hover:text-white transition">3</button>
+                <button class="w-7 h-7 rounded bg-[#282536] text-gray-400 hover:text-white transition" title="다음 페이지"><i class="ph-bold ph-caret-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const playlist = [
+      { title: "Made Of Steel", artist: "Battlejuice x Lebrock", labelColor: "#e5e5e5", sleeveBg: "linear-gradient(135deg, #dedede, #555555)", duration: "03:15", src: "mp3/Battlejuice x Lebrock - Made Of Steel.mp3" },
+      { title: "Kletka", artist: "Molchat Doma", labelColor: "#cfcfcf", sleeveBg: "linear-gradient(135deg, #b8b8b8, #303030)", duration: "02:44", src: "mp3/Molchat Doma - Kletka (Official Lyrics Video) Молчат Дома - Клетка.mp3" },
+      { title: "Alkaline Tears", artist: "Blue Archive OST", labelColor: "#bdbdbd", sleeveBg: "linear-gradient(135deg, #a6a6a6, #242424)", duration: "04:02", src: "mp3/ブルーアーカイブ Blue Archive OST 105. Alkaline Tears.mp3" },
+      { title: "Forest Maze", artist: "Super Mario RPG", labelColor: "#f5f5f5", sleeveBg: "linear-gradient(135deg, #f0f0f0, #3d3d3d)", duration: "03:38", src: "mp3/Super Mario RPG - Forest Maze.mp3" },
+      { title: "TRNDSTTR", artist: "Black Coast", labelColor: "#d8d8d8", sleeveBg: "linear-gradient(135deg, #cccccc, #343434)", duration: "03:22", src: "mp3/SEAN OPRY EDIT  Black Coast - TRNDSTTR (Lucian Remix) [ULTRA SLOWED].mp3" }
+    ];
+    let savedPlayerState = null;
+    try {
+      savedPlayerState = JSON.parse(localStorage.getItem('rabbit-hole-player-state') || 'null');
+    } catch (error) {
+      console.warn('Unable to restore the music player state.', error);
+    }
+    let currentTrackIdx = savedPlayerState && Number.isInteger(savedPlayerState.trackIndex) ? savedPlayerState.trackIndex % playlist.length : 0;
+    let isPlaying = savedPlayerState ? savedPlayerState.isPlaying === true : false;
+    let isTransitioning = false;
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const vinylCenterLabel = document.getElementById('vinyl-center-label');
+    const albumSleeve = document.getElementById('album-sleeve');
+    const sleeveTrackTitle = document.getElementById('sleeve-track-title');
+    const sleeveTrackNumber = document.getElementById('sleeve-track-number');
+    const trackName = document.getElementById('track-name');
+    const trackArtist = document.getElementById('track-artist');
+    const trackTime = document.getElementById('track-time');
+    const playerStatusBadge = document.getElementById('player-status-badge');
+    const playPauseIcon = document.getElementById('play-pause-icon');
+    const trackProgress = document.getElementById('track-progress');
+    const progressBarContainer = document.getElementById('progress-bar-container');
+
+    const audio = new Audio();
+    audio.preload = 'metadata';
+
+
+    audio.addEventListener('error', () => {
+      playerStatusBadge.textContent = "AUDIO ERROR";
+      playerStatusBadge.className = "text-[8px] font-mono bg-red-500/20 text-red-300 px-1.5 py-0.5 rounded font-bold";
+    });
+
+    function seekToPointer(event) {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      const bounds = progressBarContainer.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+      audio.currentTime = ratio * audio.duration;
+    }
+
+    progressBarContainer.addEventListener('pointerdown', (event) => {
+      progressBarContainer.setPointerCapture(event.pointerId);
+      seekToPointer(event);
+    });
+
+    progressBarContainer.addEventListener('pointermove', (event) => {
+      if (progressBarContainer.hasPointerCapture(event.pointerId)) {
+        seekToPointer(event);
+      }
+    });
+
+    progressBarContainer.addEventListener('keydown', (event) => {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + direction * 5));
+      }
+    });
+
+    function savePlayerState() {
+      localStorage.setItem('rabbit-hole-player-state', JSON.stringify({ trackIndex: currentTrackIdx, isPlaying }));
+    }
+    function applyTrackData(track, index) {
+      trackName.textContent = track.title;
+      trackArtist.textContent = track.artist;
+      sleeveTrackTitle.textContent = track.title;
+      sleeveTrackNumber.textContent = `TRACK #0${index + 1}`;
+      trackTime.textContent = `01:10 / ${track.duration}`;
+      vinylCenterLabel.style.backgroundColor = track.labelColor;
+      albumSleeve.style.background = track.sleeveBg;
+      if (audio.dataset.trackIndex !== String(index)) {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.dataset.trackIndex = String(index);
+        audio.src = encodeURI(track.src);
+        audio.load();
+      }
+      savePlayerState();
+    }
+    function updatePlayerStatus() {
+      vinylDisc.classList.toggle('playing', isPlaying);
+      playPauseIcon.className = isPlaying ? "ph-fill ph-pause text-base" : "ph-fill ph-play text-base";
+      playerStatusBadge.textContent = isPlaying ? "NOW PLAYING" : "PAUSED";
+      playerStatusBadge.className = isPlaying
+        ? "text-[8px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-bold"
+        : "text-[8px] font-mono bg-yellow-500/20 text-yellow-300 px-1.5 py-0.5 rounded font-bold";
+      if (isPlaying) {
+        audio.play().catch(() => {
+          isPlaying = false;
+          vinylDisc.classList.remove('playing');
+          playerStatusBadge.textContent = "PAUSED";
+          playerStatusBadge.className = "text-[8px] font-mono bg-yellow-500/20 text-yellow-300 px-1.5 py-0.5 rounded font-bold";
+          playPauseIcon.className = "ph-fill ph-play text-base";
+          savePlayerState();
+        });
+      } else {
+        audio.pause();
+      }
+    }
+    function changeTrack(nextIndex) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      vinylDisc.classList.remove('ejected');
+      vinylDisc.classList.remove('playing');
+      albumSleeve.style.filter = 'saturate(0.55) brightness(0.72)';
+      albumSleeve.style.transform = 'scale(0.985)';
+      playerStatusBadge.textContent = "CHANGING DISC...";
+      playerStatusBadge.className = "text-[8px] font-mono bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded font-bold";
+      setTimeout(() => {
+        currentTrackIdx = nextIndex;
+        applyTrackData(playlist[currentTrackIdx], currentTrackIdx);
+        setTimeout(() => {
+          albumSleeve.style.filter = 'saturate(1) brightness(1)';
+          albumSleeve.style.transform = 'scale(1)';
+          vinylDisc.classList.add('ejected');
+          updatePlayerStatus();
+          isTransitioning = false;
+        }, 340);
+      }, 550);
+    }
+    audio.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(audio.duration)) {
+        const minutes = Math.floor(audio.duration / 60);
+        const seconds = Math.floor(audio.duration % 60).toString().padStart(2, '0');
+        document.getElementById('track-time').textContent = `00:00 / ${minutes}:${seconds}`;
+      }
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      const elapsed = Math.floor(audio.currentTime);
+      const elapsedMinutes = Math.floor(elapsed / 60);
+      const elapsedSeconds = (elapsed % 60).toString().padStart(2, '0');
+      const totalMinutes = Math.floor(audio.duration / 60);
+      const totalSeconds = Math.floor(audio.duration % 60).toString().padStart(2, '0');
+      document.getElementById('track-time').textContent = `${elapsedMinutes}:${elapsedSeconds} / ${totalMinutes}:${totalSeconds}`;
+      trackProgress.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      progressBarContainer.setAttribute('aria-valuenow', String(Math.round((audio.currentTime / audio.duration) * 100)));
+    });
+    audio.addEventListener('ended', () => {
+      changeTrack((currentTrackIdx + 1) % playlist.length);
+    });
+    document.getElementById('btn-play-pause').addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      updatePlayerStatus();
+      savePlayerState();
+    });
+    document.getElementById('btn-next-track').addEventListener('click', () => {
+      changeTrack((currentTrackIdx + 1) % playlist.length);
+    });
+    document.getElementById('btn-prev-track').addEventListener('click', () => {
+      changeTrack((currentTrackIdx - 1 + playlist.length) % playlist.length);
+    });
+    applyTrackData(playlist[currentTrackIdx], currentTrackIdx);
+    updatePlayerStatus();
+    if (sessionStorage.getItem('rabbit-hole-enter-page') === 'board') {
+      sessionStorage.removeItem('rabbit-hole-enter-page');
+    }
+    document.querySelectorAll('a[href="index.html"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        document.body.classList.remove('page-transition-in');
+        document.body.classList.add('page-transition-out');
+        sessionStorage.setItem('rabbit-hole-enter-page', 'index');
+        setTimeout(() => {
+          window.location.href = link.href;
+        }, 780);
+      });
+    });
+    setTimeout(() => {
+      document.body.classList.remove('page-transition-in');
+    }, 800);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        document.body.classList.remove('page-transition-out');
+        document.body.classList.remove('page-transition-in');
+        sessionStorage.removeItem('rabbit-hole-enter-page');
+      }
+    });
+  </script>
+</body>
+</html>
