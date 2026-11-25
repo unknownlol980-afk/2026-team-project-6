@@ -183,7 +183,7 @@ body.page-transition-in::after {
 /* Base layout and theme */
 body {
   background-color: #000000;
-  background-image: url("https://picsum.photos/1920/1080");
+  background-image: url("images/image.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -290,4 +290,3 @@ body {
   border-radius: 50%;
   border: 1px dashed rgba(255, 255, 255, 0.07);
 }
-
